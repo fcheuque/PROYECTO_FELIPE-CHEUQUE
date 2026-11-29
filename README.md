@@ -105,3 +105,13 @@ python main.py
    * El sistema calculará 2 minutos ($60 CLP), registrará el pago y actualizará tanto la tabla de vehículos activos como el historial.
 3. **Suscripción mensual:** En **"Vehículos y Suscripciones"**, contrata una suscripción para `ABCD12`. Al volver a registrar un ingreso para esa patente, el sistema detectará automáticamente la suscripción vigente y aplicará la modalidad `MENSUAL` con cobro **$0** al salir.
 4. **Consultar historial y recaudación:** Revisa las pestañas **"Historial de Estadías"** (con filtros por patente y modalidad) y **"Reporte de Recaudación"** (con desglose por modalidad y filtro opcional por rango de fechas).
+
+## Datos de Ejemplo y Verificación Automática
+
+El proyecto incluye el script `seed.py` en la raíz, el cual pobla la base de datos SQLite (`estacionamiento.db`) con vehículos, suscripciones y estadías históricas/activas, además de ejecutar por consola los casos mínimos de verificación del enunciado.
+
+Para generar los datos de ejemplo:
+```bash
+python seed.py
+```
+Luego abre la interfaz gráfica con `python main.py` para visualizar los vehículos activos, el historial completo y el reporte de recaudación.
